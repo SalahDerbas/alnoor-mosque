@@ -1,0 +1,5 @@
+{
+  "buildCommand": "node scripts/gallery.mjs",
+  "outputDirectory": ".",
+  "cleanUrls": true
+}

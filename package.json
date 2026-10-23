@@ -1,0 +1,8 @@
+{
+  "name": "alnoor-mosque",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/gallery.mjs",
+    "dev": "node scripts/gallery.mjs && npx serve ."
+  }
+}
