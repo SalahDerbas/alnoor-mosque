@@ -12,6 +12,7 @@ const ICO = { pin: '<svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 
     const P = [['index', 'الرئيسية'], ['about', 'عن الجامع'], ['courses', 'الدورات', 1], ['achievements', 'الإنجازات', 1], ['gallery', 'المعرض'], ['contact', 'تواصل']], cur = document.body.dataset.page;
     set('#hdr', `<a class="brand" href="index.html"><img src="assets/logo.png" alt="شعار جامع النور"><span>جامع النور</span></a><button id="burger" aria-label="القائمة">☰</button><nav id="menu">${P.map(([k, t, d]) => d ? `<div class="dd"><a href="${k}.html" class="${k == cur ? 'act' : ''}">${t}</a><button class="car" aria-label="القائمة الفرعية">▾</button><div class="dd-m">${S.terms.map(x => `<a href="${k}.html#${x.id}">${x.title}</a>`).join('')}</div></div>` : `<a href="${k}.html" class="${k == cur ? 'act' : ''}">${t}</a>`).join('')}<a class="nav-cta" href="register.html">سجّل الآن</a></nav>`);
     $('#burger').onclick = () => $('#menu').classList.toggle('open');
+    { const pg = document.createElement('div'); pg.id = 'prog'; document.body.append(pg); addEventListener('scroll', () => { const h = document.documentElement; pg.style.width = h.scrollTop / (h.scrollHeight - h.clientHeight || 1) * 100 + '%' }, { passive: true }) }
     $$('.car').forEach(b => b.onclick = e => { e.stopPropagation(); b.parentElement.classList.toggle('open') });
     document.addEventListener('click', e => { if (!e.target.closest('.dd')) $$('.dd.open').forEach(d => d.classList.remove('open')) });
     $$('.dd-m a').forEach(a => a.onclick = () => $('#menu').classList.remove('open'));
@@ -25,7 +26,7 @@ const ICO = { pin: '<svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 
     // ===== السلايدر =====
     if ($('#slider')) {
         const n = S.slides.length; let i = 0, tm;
-        set('#slider', `${S.slides.map((s, k) => `<figure class="sl ${k ? '' : 'on'}"><img src="${s.img}" alt="" ${k ? 'loading="lazy"' : ''}><figcaption><p class="v">${s.text}</p><span>${s.ref}</span></figcaption></figure>`).join('')}<div class="sl-top"><img src="assets/logo.png" alt=""><h1><span>جامع النور</span><small>كفربطنا</small></h1></div><button class="sl-a p" aria-label="السابق">›</button><button class="sl-a n" aria-label="التالي">‹</button><div class="sl-dots">${S.slides.map((_, k) => `<button aria-label="شريحة ${k + 1}"></button>`).join('')}</div>`);
+        set('#slider', `${S.slides.map((s, k) => `<figure class="sl ${k ? '' : 'on'}"><img src="${s.img}" alt="" ${k ? 'loading="lazy"' : ''}><figcaption><p class="v">${s.text}</p><span>${s.ref}</span></figcaption></figure>`).join('')}<div class="rays"></div><div class="sl-top"><img src="assets/logo.png" alt=""><h1><span>جامع النور</span><small>كفربطنا</small></h1></div><button class="sl-a p" aria-label="السابق">›</button><button class="sl-a n" aria-label="التالي">‹</button><div class="sl-dots">${S.slides.map((_, k) => `<button aria-label="شريحة ${k + 1}"></button>`).join('')}</div>`);
         const go = k => { i = (k + n) % n; $$('.sl').forEach((e, j) => e.classList.toggle('on', j == i)); $$('.sl-dots button').forEach((e, j) => e.classList.toggle('on', j == i)) }, play = () => { clearInterval(tm); tm = setInterval(() => go(i + 1), 7000) };
         go(0); play(); $('.sl-a.p').onclick = () => { go(i - 1); play() }; $('.sl-a.n').onclick = () => { go(i + 1); play() }; $$('.sl-dots button').forEach((b, k) => b.onclick = () => { go(k); play() });
         let x0; $('#slider').addEventListener('touchstart', e => x0 = e.touches[0].clientX, { passive: true }); $('#slider').addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 50) { go(d > 0 ? i - 1 : i + 1); play() } });
@@ -34,17 +35,19 @@ const ICO = { pin: '<svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 
     const regT = S.terms.find(t => t.open && st(t)[1] != 'end') || curT; const btns = `<a class="btn" href="register.html">التسجيل في الدورة الحالية</a><a class="btn wa" href="${wa('السلام عليكم، أريد الاستفسار عن دورات جامع النور')}" target="_blank" rel="noopener">تواصل عبر واتساب</a>`;
     set('#slCta', btns); set('#ctaB', btns + `<a class="btn ghost" href="courses.html">تصفّح الدورات</a>`);
     // ===== المحتوى =====
-    set('#stats', S.stats.map(s => `<div class="stat rv"><i>${s.icon || ''}</i>${num(s.n, s.plus)}<span>${s.label}</span></div>`).join(''));
+    const stat = s => `<div class="stat rv"><i>${s.icon || ''}</i>${num(s.n, s.plus)}<span>${s.label}</span></div>`; set('#stats', S.stats.map(stat).join(''));
     set('#aboutText', S.about.text); if (S.about.mission) { set('#mission', `<span>رسالتنا</span><p>${S.about.mission.text}</p>`); set('#pillars', S.about.mission.pillars.map(x => card(x.icon, x.title, x.text)).join('')) } set('#why', (S.about.why || []).map(w => `<li class="rv">${w}</li>`).join(''));
     set('#services', S.about.services.map(x => card(x.icon, x.title, x.text)).join(''));
     set('#history', S.about.history ? `<h3>نبذة تاريخية</h3><p class="big">${S.about.history}</p>` : '');
     set('#staffText', S.staff.text); set('#roles', S.staff.roles.map(x => card(x.icon, x.title, x.text)).join(''));
     set('#people', S.staff.people.map(p => `<div class="card rv">${p.photo ? `<img src="${p.photo}" alt="">` : ''}<h4>${p.name}</h4><p>${p.role || ''}<br>${p.degree || ''}</p></div>`).join(''));
     set('#info', S.info.map(i => `<span class="chip on">✔ ${i}</span>`).join(''));
-    const blk = b => `<div class="card rv"><div class="ic">${b.icon}</div><h4>${b.title}</h4>${b.rows ? `<ul class="rows">${b.rows.map(r => `<li><b>${r.who}</b><span>${r.when}</span></li>`).join('')}</ul>` : ''}<p>${b.text || ''}</p></div>`;
     const head = t => { const [s, c] = st(t); return `<div class="th rv"><span class="badge ${c}">${s}</span><h2>${t.title}</h2><p>${t.range}</p></div>` };
-    set('#termSections', S.terms.map((t, k) => `<section class="wrap ${k % 2 ? 'alt' : ''}" id="${t.id}">${head(t)}<p class="big">${t.intro}</p><h3>محاور الدورة</h3><div class="topics">${t.topics.map(x => `<span class="tp rv">${x}</span>`).join('')}</div><h3>المواعيد</h3><div class="grid">${t.schedule.map(blk).join('')}</div>${t.open && st(t)[1] != 'end' ? `<p style="text-align:center;margin-top:2rem"><a class="btn wa" href="register.html">التسجيل في ${t.title}</a></p>` : `<p class="note">انتهت الدورة، نسأل الله أن يتقبّل.</p>`}</section>`).join(''));
-    set('#period', S.achievements.period); set('#ach', S.achievements.items.map(a => `<div class="card rv">${num(a.n, a.plus)}${a.label}</div>`).join('')); set('#achNote', S.achievements.note);
+    const DN = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'], td = DN[new Date().getDay()];
+    const week = t => { const on = st(t)[1] == 'on'; return `<div class="legend"><span class="lg sci">اليوم العلمي</span><span class="lg quran">تسميع القرآن</span><span class="lg ijaza">إقراء الإجازات</span></div><div class="week">${t.week.map(d => `<div class="day rv ${on && d.day == td ? 'today' : ''}"><h5>${d.day}${on && d.day == td ? '<em>اليوم</em>' : ''}</h5>${d.events.length ? d.events.map(e => `<div class="ev ${e.type}"><b>${e.title}</b>${e.who ? `<span>${e.who}</span>` : ''}${e.time ? `<time>${e.time}</time>` : ''}</div>`).join('') : '<p class="rest">لا برنامج</p>'}</div>`).join('')}</div>` };
+    const daily = t => `<p class="big">${t.daily.note}</p><div class="daily">${t.daily.slots.map(x => `<div class="slot rv"><i>${x.icon}</i><b>${x.name}</b><span>${x.time}</span></div>`).join('')}</div>`;
+    set('#termSections', S.terms.map((t, k) => { const [s, c] = st(t); return `<section class="wrap term ${c} ${k % 2 ? 'alt' : ''}" id="${t.id}"><div class="tbanner rv" style="--img:url(${t.img})"><span class="badge ${c}">${s}</span><h2>${t.title}</h2><p>${t.range}</p></div><p class="big">${t.intro}</p><h3>محاور الدورة</h3><div class="tgrid">${t.topics.map(x => `<div class="top rv"><i>${x.icon}</i><b>${x.t}</b></div>`).join('')}</div><h3>المواعيد</h3>${t.week ? week(t) : daily(t)}${t.open && c != 'end' ? `<p style="text-align:center;margin-top:2rem"><a class="btn wa" href="register.html">التسجيل في ${t.title}</a></p>` : `<p class="note">انتهت الدورة، نسأل الله أن يتقبّل.</p>`}</section>` }).join(''));
+    set('#period', S.achievements.period); set('#statsP', S.achievements.period); set('#ach', S.achievements.items.map(stat).join('')); set('#achNote', S.achievements.note);
     set('#termAch', S.terms.map((t, k) => `<section class="wrap ${k % 2 ? '' : 'alt'}" id="${t.id}">${head(t)}<p class="big">${t.summary}</p>${t.items.length ? `<div class="grid ach">${t.items.map(a => `<div class="card rv">${num(a.n, a.plus)}${a.label}</div>`).join('')}</div>` : ''}<p style="text-align:center"><a class="btn" href="gallery.html">شاهد صور الدورة</a></p></section>`).join(''));
     const cc = (ic, t, v, h, x) => `<a class="cc rv" href="${h}" ${x ? 'target="_blank" rel="noopener"' : ''}><i>${ICO[ic]}</i><div><small>${t}</small><b>${v}</b></div></a>`;
     set('#contactBox', cc('pin', 'العنوان', S.address, S.mapUrl, 1) + cc('phone', 'الهاتف', `<span dir="ltr">${S.phone}</span>`, 'tel:' + tel) + cc('wa', 'واتساب', 'راسلنا مباشرة', wa('السلام عليكم'), 1) + cc('fb', 'فيسبوك', 'صفحة الجامع', S.facebook, 1));
@@ -52,10 +55,10 @@ const ICO = { pin: '<svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 
     // ===== التسجيل =====
     if ($('#reg')) {
         const rt = S.terms.find(t => t.open) || curT; set('#rinfo', `التسجيل في <b>${rt.title}</b> – تسجيل واحد يشمل جميع محاور الدورة.`);
-        set('#rs', S.stages.map(s => `<option>${s}</option>`).join(''));
+        set('#rg', S.grades.map(s => `<option>${s}</option>`).join('')); set('#rh', S.hifz.map(s => `<option>${s}</option>`).join(''));
         $('#reg').onsubmit = e => {
             e.preventDefault(); const f = Object.fromEntries(new FormData(e.target));
-            open(wa(`السلام عليكم ورحمة الله، أرغب بتسجيل طالب في ${rt.title} – جامع النور كفربطنا:\nالاسم: ${f.n}\nالعمر: ${f.a}\nالمرحلة: ${f.s}${f.p ? '\nرقم التواصل: ' + f.p : ''}${f.m ? '\nملاحظات: ' + f.m : ''}`), '_blank')
+            open(wa(`السلام عليكم ورحمة الله،\nأرغب بتسجيل طالب في ${rt.title} – جامع النور كفربطنا:\n\n▪️ الاسم الثلاثي: ${f.n}\n▪️ العمر: ${f.a}\n▪️ الصف الدراسي: ${f.g}\n▪️ محفوظه من القرآن: ${f.h}\n▪️ رقم تواصل ولي الأمر: ${f.p}${f.m ? '\n▪️ ملاحظات: ' + f.m : ''}`), '_blank')
         }
     }
     // ===== المعرض =====
