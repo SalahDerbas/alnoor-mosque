@@ -2,42 +2,149 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
 const card = (ic, t, p, x = '') => `<div class="card rv"><div class="ic">${ic || ''}</div><h4>${t}</h4><p>${p || ''}</p>${x}</div>`;
 const num = (n, p) => `<b data-n="${n}" data-p="${p ? '+' : ''}">0</b>`, soon = '<span class="badge">قريباً</span>';
 const ICO = { pin: '<svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>', phone: '<svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11 11 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.6 3.6a1 1 0 0 1-.25 1z"/></svg>', wa: '<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.4z"/></svg>', fb: '<svg viewBox="0 0 24 24"><path d="M13.5 22v-8h2.7l.5-3.3h-3.2V8.6c0-1 .4-1.7 1.8-1.7h1.5V4c-.3 0-1.3-.1-2.4-.1-2.5 0-4.2 1.5-4.2 4.3v2.5H7.3V14H10v8z"/></svg>' };
+/* ===== محتوى احتياطي: يُستخدم فقط إذا تعذّر تحميل content/site.json ===== */
+const FALLBACK = {
+    whatsapp: '963900000000', phone: '+963 900 000 000', facebook: 'https://facebook.com', mapUrl: 'https://maps.google.com',
+    address: 'كفربطنا – الغوطة الشرقية', tagline: 'صرح قرآني وتعليمي لخدمة كتاب الله وسنّة نبيّه ﷺ',
+    location: { lat: 33.5167, lng: 36.3667 }, prayer: { lat: 33.5167, lng: 36.3667, method: 3 },
+    announcements: ['انطلقت الدورة الحالية – التسجيل مفتوح عبر الموقع أو واتساب', 'حلقات التحفيظ النموذجية يومي الأحد والأربعاء', 'تقبل الله طاعتكم وبلّغنا رمضان'],
+    slides: [
+        { img: 'assets/slide1.jpg', text: '﴿ اللَّهُ نُورُ السَّمَاوَاتِ وَالْأَرْضِ ﴾', ref: 'سورة النور – الآية 35' },
+        { img: 'assets/slide2.jpg', text: '﴿ وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا ﴾', ref: 'سورة المزمل – الآية 4' },
+        { img: 'assets/slide3.jpg', text: 'خيركم مَن تعلَّم القرآنَ وعلَّمه', ref: 'حديث شريف' }
+    ],
+    stats: [
+        { n: 120, plus: 1, icon: '📖', label: 'طالب في حلقات التحفيظ' },
+        { n: 15, icon: '🏅', label: 'خاتم للقرآن الكريم' },
+        { n: 8, icon: '👨‍🏫', label: 'معلّم ومقرئ مجاز' },
+        { n: 4, icon: '🕌', label: 'دورات علمية سنوياً' }
+    ],
+    about: { text: 'جامع النور في كفربطنا...', mission: null },
+    terms: [
+        {
+            id: 'current', title: 'الدورة الحالية', range: 'مستمرة', start: '2026-01-01', end: '2026-12-31', open: true, img: 'assets/t1.jpg',
+            intro: 'دورة تحفيظ ومراجعة القرآن الكريم مع الحلقات الشرعية.', summary: '', items: [], topics: [{ icon: '📖', t: 'تحفيظ' }, { icon: '🔁', t: 'مراجعة' }, { icon: '📜', t: 'متن تحفة الأطفال' }, { icon: '🕌', t: 'أحكام تجويد' }],
+            daily: { note: 'البرنامج اليومي للدورة', slots: [{ icon: '📖', name: 'تحفيظ جديد', time: '4:00 – 5:30 عصراً' }, { icon: '🔁', name: 'مراجعة', time: '5:30 – 6:00 مساءً' }] },
+            week: null
+        }
+    ],
+    grades: ['الأول', 'الثاني', 'الثالث', 'الرابع', 'الخامس', 'السادس', 'السابع', 'الثامن', 'التاسع', 'البريفيه', 'البكالوريا'],
+    hifz: ['جزء عمّ', 'الأجزاء الثلاثة الأخيرة', 'خمسة أجزاء', 'عشرة أجزاء', 'خمسة عشر جزءاً', 'عشرون جزءاً', 'ختمة كاملة'],
+    info: [], staff: { text: '', roles: [], people: [] },
+    achievements: { period: '', items: [], note: '' },
+    events: [
+        { date: '2026-11-06', title: 'اختبار التسميع الشهري', time: '4:00 عصراً', desc: 'تقييم مستوى الحفظ والمراجعة لجميع الحلقات' },
+        { date: '2026-11-13', title: 'اليوم العلمي', time: 'بعد صلاة العصر', desc: 'محاضرة موجزة ومسابقة ثقافية بجوائز قيّمة' },
+        { date: '2026-11-20', title: 'حفل تكريم الحفّاظ', time: '5:00 مساءً', desc: 'تكريم الطلاب المتقنين بحضور أولياء الأمور' },
+        { date: '2026-11-27', title: 'رحلة علمية ترفيهية', time: '9:00 صباحاً', desc: 'للطلاب المتميزين في الحفظ والحضور' }
+    ],
+    honor: [
+        { name: 'محمد زاهر غبيس', amount: 'الجزء 1', date: 'الاختبار الأوقاف المرحلي – 31-10-2026', note: 'ممتاز – 98/100' },
+        { name: 'تيم عروة نجيب', amount: 'الجزء 30', date: 'الاختبار الأوقاف المرحلي – 31-10-2026', note: 'ممتاز – 97/100' },
+        { name: 'براء عادل درويش', amount: 'الجزء 29', date: 'الاختبار الأوقاف المرحلي – 31-10-2026', note: 'ممتاز – 96/100' },
+        { name: 'زكريا زياد مصطفى', amount: 'الجزء 30', date: 'الاختبار الأوقاف المرحلي – 31-10-2026', note: 'ممتاز – 96/100' },
+        { name: 'ماجد طلحت الحريري', amount: 'الأجزاء 1–2، 29–30', date: 'الاختبار الأوقاف المرحلي – 31-10-2026', note: 'ممتاز – 96/100' },
+        { name: 'محمد عبدالله عطايا', amount: 'الجزء 29', date: 'الاختبار الأوقاف المرحلي – 31-10-2026', note: 'ممتاز – 96/100' },
+        { name: 'محمد عدنان محمد عرفان شعبان', amount: 'الجزء 1', date: 'الاختبار الأوقاف المرحلي – 31-10-2026', note: 'ممتاز – 96/100' },
+        { name: 'محمد احمد العبد الاحمد', amount: 'الأجزاء 29–30', date: 'الاختبار الأوقاف المرحلي – 31-10-2026', note: 'ممتاز – 95/100' },
+        { name: 'يوسف عبد الله عنتر', amount: 'الجزء 30', date: 'الاختبار الأوقاف المرحلي – 31-10-2026', note: 'جيد جداً – 94/100' },
+        { name: 'عبد الخالق زياد النمر', amount: 'الجزء 30', date: 'الاختبار الأوقاف المرحلي – 31-10-2026', note: 'جيد جداً – 93/100' },
+        { name: 'عبد الهادي محمد عسل', amount: 'الجزء 30', date: 'الاختبار الأوقاف المرحلي – 31-10-2026', note: 'جيد جداً – 93/100' },
+        { name: 'محمد عبد الله عنتر', amount: 'الأجزاء 1، 30', date: 'الاختبار الأوقاف المرحلي – 31-10-2026', note: 'جيد جداً – 92/100' },
+        { name: 'ناصر سامر سويد', amount: 'الجزء 30', date: 'الاختبار الأوقاف المرحلي – 31-10-2026', note: 'جيد جداً – 92/100' },
+        { name: 'يزن طاهر الطحان', amount: 'الجزء 30', date: 'الاختبار الأوقاف المرحلي – 31-10-2026', note: 'جيد جداً – 92/100' },
+        { name: 'إبراهيم علاء الدين محروس', amount: 'الجزء 30', date: 'الاختبار الأوقاف المرحلي – 31-10-2026', note: 'جيد جداً – 91/100' },
+        { name: 'براء محمود زينو', amount: 'الجزء 30', date: 'الاختبار الأوقاف المرحلي – 31-10-2026', note: 'جيد جداً – 91/100' },
+        { name: 'ريان زاهر السمان', amount: 'الجزء 30', date: 'الاختبار الأوقاف المرحلي – 31-10-2026', note: 'جيد جداً – 91/100' },
+        { name: 'عبد المؤمن محمد حمادة', amount: 'الجزء 1', date: 'الاختبار الأوقاف المرحلي – 31-10-2026', note: 'جيد جداً – 91/100' },
+        { name: 'أحمد وسيم حبيب', amount: 'الجزء 30', date: 'الاختبار الأوقاف المرحلي – 31-10-2026', note: 'جيد جداً – 90/100' },
+        { name: 'محمد عمار خربوطلي', amount: 'الجزء 30', date: 'الاختبار الأوقاف المرحلي – 31-10-2026', note: 'جيد – 89/100' },
+        { name: 'يامن أحمد زينو', amount: 'الأجزاء 1–3', date: 'الاختبار الأوقاف المرحلي – 31-10-2026', note: 'جيد – 89/100' },
+        { name: 'حسن حسن حسن', amount: 'الجزء 30', date: 'الاختبار الأوقاف المرحلي – 31-10-2026', note: 'جيد – 88/100' },
+        { name: 'عبد السلام نور الدين خربطلي', amount: 'الجزء 30', date: 'الاختبار الأوقاف المرحلي – 31-10-2026', note: 'جيد – 88/100' },
+        { name: 'علاء أيمن محمد علي', amount: 'الجزء 1', date: 'الاختبار الأوقاف المرحلي – 31-10-2026', note: 'جيد – 88/100' },
+        { name: 'محمد تامر المدني', amount: 'الجزء 30', date: 'الاختبار الأوقاف المرحلي – 31-10-2026', note: 'جيد – 88/100' },
+        { name: 'علي أنس عبيد', amount: 'الجزء 30', date: 'الاختبار الأوقاف المرحلي – 31-10-2026', note: 'جيد – 87/100' },
+        { name: 'عمر فاروق الطحان', amount: 'الجزء 1', date: 'الاختبار الأوقاف المرحلي – 31-10-2026', note: 'جيد – 87/100' },
+        { name: 'يحيى عصام القاضي', amount: 'الجزء 30', date: 'الاختبار الأوقاف المرحلي – 31-10-2026', note: 'جيد – 87/100' },
+        { name: 'يزن عبد الرحمن شعبان', amount: 'الجزء 30', date: 'الاختبار الأوقاف المرحلي – 31-10-2026', note: 'جيد – 87/100' },
+        { name: 'مرهف محمد انس قصار', amount: 'الجزء 30', date: 'الاختبار الأوقاف المرحلي – 31-10-2026', note: 'جيد – 86/100' },
+        { name: 'نور الدين بسام الحافظ', amount: 'الجزء 30', date: 'الاختبار الأوقاف المرحلي – 31-10-2026', note: 'جيد – 86/100' },
+        { name: 'يحيى سليمان محمد علي', amount: 'الأجزاء 29–30', date: 'الاختبار الأوقاف المرحلي – 31-10-2026', note: 'جيد – 86/100' },
+        { name: 'خالد معن خربوطلي', amount: 'الجزء 30', date: 'الاختبار الأوقاف المرحلي – 31-10-2026', note: 'جيد – 85/100' },
+        { name: 'مصعب فايز اللبان', amount: 'الجزء 30', date: 'الاختبار الأوقاف المرحلي – 31-10-2026', note: 'جيد – 85/100' },
+        { name: 'يحيى مجد قلعجي', amount: 'الجزء 30', date: 'الاختبار الأوقاف المرحلي – 31-10-2026', note: 'جيد – 85/100' },
+        { name: 'أحمد زياد النمر', amount: 'الجزء 30', date: 'الاختبار الأوقاف المرحلي – 31-10-2026', note: 'جيد – 84/100' },
+        { name: 'زيد حسان الخطيب', amount: 'الجزء 1', date: 'الاختبار الأوقاف المرحلي – 31-10-2026', note: 'جيد – 82/100' },
+        { name: 'عمر علاء محروس', amount: 'الجزء 30', date: 'الاختبار الأوقاف المرحلي – 31-10-2026', note: 'جيد – 82/100' },
+        { name: 'خالد سليمان معتوق', amount: 'الجزء 30', date: 'الاختبار الأوقاف المرحلي – 31-10-2026', note: 'جيد – 81/100' }
+    ]
+};
 (async () => {
-    const S = await (await fetch('content/site.json')).json();
+    let S;
+    try { S = await (await fetch('content/site.json')).json(); }
+    catch { S = FALLBACK; }
     let G = []; try { G = await (await fetch('content/gallery.json')).json() } catch { }
     const wa = t => `https://wa.me/${S.whatsapp}${t ? '?text=' + encodeURIComponent(t) : ''}`, tel = S.phone.replace(/\s/g, '');
     const st = t => { const n = Date.now(); return n < +new Date(t.start) ? ['قادمة', 'soon'] : n > +new Date(t.end) + 864e5 ? ['منتهية', 'end'] : ['جارية الآن', 'on'] };
     const curT = S.terms.find(t => st(t)[1] == 'on') || S.terms[S.terms.length - 1];
     // ===== الهيدر =====
-    const P = [['index', 'الرئيسية'], ['about', 'عن الجامع'], ['courses', 'الدورات', 1], ['achievements', 'الإنجازات', 1], ['gallery', 'المعرض'], ['contact', 'تواصل']], cur = document.body.dataset.page;
-    set('#hdr', `<a class="brand" href="index.html"><img src="assets/logo.png" alt="شعار جامع النور"><span>جامع النور</span></a><button id="burger" aria-label="القائمة">☰</button><nav id="menu">${P.map(([k, t, d]) => d ? `<div class="dd"><a href="${k}.html" class="${k == cur ? 'act' : ''}">${t}</a><button class="car" aria-label="القائمة الفرعية">▾</button><div class="dd-m">${S.terms.map(x => `<a href="${k}.html#${x.id}">${x.title}</a>`).join('')}</div></div>` : `<a href="${k}.html" class="${k == cur ? 'act' : ''}">${t}</a>`).join('')}<a class="nav-cta" href="register.html">سجّل الآن</a></nav>`);
+    const P = [['index', 'الرئيسية'], ['about', 'عن الجامع'], ['courses', 'الدورات', 1], ['achievements', 'الإنجازات', 1], ['events', 'الفعاليات'], ['honor', 'لوحة الشرف'], ['gallery', 'المعرض'], ['contact', 'تواصل']], cur = document.body.dataset.page;
+    set('#hdr', `<a class="brand" href="index.html"><img src="assets/logo.png" alt="شعار جامع النور"><span>جامع النور</span></a><button id="burger" aria-label="القائمة">☰</button><nav id="menu">${P.map(([k, t, d]) => d ? `<div class="dd"><a href="${k}.html" class="${k == cur ? 'act' : ''}">${t}</a><button class="car" aria-label="القائمة الفرعية">▾</button><div class="dd-m">${S.terms.map(x => `<a href="${k}.html#${x.id}">${x.title}</a>`).join('')}</div></div>` : `<a href="${k}.html" class="${k == cur ? 'act' : ''}">${t}</a>`).join('')}<a class="nav-cta" href="register.html">سجّل الآن</a><button id="themeBtn" aria-label="تبديل الوضع الليلي والنهاري">🌙</button></nav>`);
     $('#burger').onclick = () => $('#menu').classList.toggle('open');
+    // ===== الوضع الليلي/النهاري =====
+    {
+        const root = document.documentElement; root.dataset.theme = localStorage.getItem('jn-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        const tb = $('#themeBtn'); const ic = () => tb.textContent = root.dataset.theme == 'dark' ? '☀️' : '🌙'; ic();
+        tb.onclick = () => { root.dataset.theme = root.dataset.theme == 'dark' ? 'light' : 'dark'; localStorage.setItem('jn-theme', root.dataset.theme); ic() }
+    }
     { const pg = document.createElement('div'); pg.id = 'prog'; document.body.append(pg); addEventListener('scroll', () => { const h = document.documentElement; pg.style.width = h.scrollTop / (h.scrollHeight - h.clientHeight || 1) * 100 + '%' }, { passive: true }) }
     $$('.car').forEach(b => b.onclick = e => { e.stopPropagation(); b.parentElement.classList.toggle('open') });
     document.addEventListener('click', e => { if (!e.target.closest('.dd')) $$('.dd.open').forEach(d => d.classList.remove('open')) });
     $$('.dd-m a').forEach(a => a.onclick = () => $('#menu').classList.remove('open'));
+    // ===== شريط الإعلانات =====
+    if ($('#tick') && S.announcements && S.announcements.length) {
+        const it = S.announcements.map(a => `<span><i>✦</i>${a}</span>`).join('');
+        set('#tick', `<div class="trun">${it}${it}</div>`); $('#tickBar').hidden = false;
+    }
     // ===== الفوتر =====
     set('#ftr', `<div class="ft"><div><div class="fb"><img src="assets/logo.png" alt=""><b>جامع النور<br>كفربطنا</b></div><p>${S.tagline}</p><div class="soc"><a href="${S.facebook}" target="_blank" rel="noopener" aria-label="فيسبوك">${ICO.fb}</a><a href="${wa()}" target="_blank" rel="noopener" aria-label="واتساب">${ICO.wa}</a><a href="tel:${tel}" aria-label="اتصال">${ICO.phone}</a></div></div>
 <div><h5>الموقع</h5>${P.map(([k, t]) => `<a href="${k}.html">${t}</a>`).join('')}</div>
 <div><h5>الدورات</h5>${S.terms.map(x => `<a href="courses.html#${x.id}">${x.title}</a>`).join('')}<a href="register.html">التسجيل في الدورة</a><a href="achievements.html">الإنجازات</a></div>
 <div><h5>تواصل معنا</h5><a class="ci" href="${S.mapUrl}" target="_blank" rel="noopener"><i>${ICO.pin}</i><span>${S.address}</span></a><a class="ci" href="tel:${tel}"><i>${ICO.phone}</i><span dir="ltr">${S.phone}</span></a><a class="ci" href="${wa()}" target="_blank" rel="noopener"><i>${ICO.wa}</i><span>واتساب مباشر</span></a><a class="ci" href="${S.facebook}" target="_blank" rel="noopener"><i>${ICO.fb}</i><span>صفحتنا على فيسبوك</span></a></div></div>
 <div class="ft-bot"><p>© ${new Date().getFullYear()} جامع النور – كفربطنا</p><span>﴿ اللَّهُ نُورُ السَّمَاوَاتِ وَالْأَرْضِ ﴾</span></div>`);
-    document.body.insertAdjacentHTML('beforeend', `<a class="fab" href="${wa('السلام عليكم')}" target="_blank" rel="noopener">${ICO.wa}<span>واتساب</span></a>`);
-    // ===== السلايدر =====
+    document.body.insertAdjacentHTML('beforeend', `<a class="fab" href="${wa('السلام عليكم')}" target="_blank" rel="noopener">${ICO.wa}<span>واتساب</span></a><button class="totop" id="totop" aria-label="العودة للأعلى">↑</button>`);
+    const totop = $('#totop'); addEventListener('scroll', () => totop.classList.toggle('show', scrollY > 600), { passive: true }); totop.onclick = () => scrollTo({ top: 0, behavior: 'smooth' });
+    // ===== السلايدر مع تأثير الكتابة =====
     if ($('#slider')) {
-        const n = S.slides.length; let i = 0, tm;
-        set('#slider', `${S.slides.map((s, k) => `<figure class="sl ${k ? '' : 'on'}"><img src="${s.img}" alt="" ${k ? 'loading="lazy"' : ''}><figcaption><p class="v">${s.text}</p><span>${s.ref}</span></figcaption></figure>`).join('')}<div class="rays"></div><div class="sl-top"><img src="assets/logo.png" alt=""><h1><span>جامع النور</span><small>كفربطنا</small></h1></div><button class="sl-a p" aria-label="السابق">›</button><button class="sl-a n" aria-label="التالي">‹</button><div class="sl-dots">${S.slides.map((_, k) => `<button aria-label="شريحة ${k + 1}"></button>`).join('')}</div>`);
-        const go = k => { i = (k + n) % n; $$('.sl').forEach((e, j) => e.classList.toggle('on', j == i)); $$('.sl-dots button').forEach((e, j) => e.classList.toggle('on', j == i)) }, play = () => { clearInterval(tm); tm = setInterval(() => go(i + 1), 7000) };
+        const n = S.slides.length; let i = 0, tm, ty;
+        set('#slider', `${S.slides.map((s, k) => `<figure class="sl ${k ? '' : 'on'}"><img src="${s.img}" alt="" ${k ? 'loading="lazy"' : ''}><figcaption><p class="v" data-v="${s.text.replace(/"/g, '&quot;')}"></p><span>${s.ref}</span></figcaption></figure>`).join('')}<div class="rays"></div><div class="sl-top"><img src="assets/logo.png" alt=""><h1><span>جامع النور</span><small>كفربطنا</small></h1></div><button class="sl-a p" aria-label="السابق">›</button><button class="sl-a n" aria-label="التالي">‹</button><div class="sl-dots">${S.slides.map((_, k) => `<button aria-label="شريحة ${k + 1}"></button>`).join('')}</div>`);
+        const type = k => { clearInterval(ty); const el = $$('.sl')[k].querySelector('.v'), txt = el.dataset.v; el.innerHTML = '<span class="tw"></span><span class="caret"></span>'; const tw = el.querySelector('.tw'); let c = 0; ty = setInterval(() => { tw.textContent = txt.slice(0, ++c); if (c >= txt.length) clearInterval(ty) }, 65) };
+        const go = k => { i = (k + n) % n; $$('.sl').forEach((e, j) => e.classList.toggle('on', j == i)); $$('.sl-dots button').forEach((e, j) => e.classList.toggle('on', j == i)); type(i) }, play = () => { clearInterval(tm); tm = setInterval(() => go(i + 1), 9000) };
         go(0); play(); $('.sl-a.p').onclick = () => { go(i - 1); play() }; $('.sl-a.n').onclick = () => { go(i + 1); play() }; $$('.sl-dots button').forEach((b, k) => b.onclick = () => { go(k); play() });
         let x0; $('#slider').addEventListener('touchstart', e => x0 = e.touches[0].clientX, { passive: true }); $('#slider').addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 50) { go(d > 0 ? i - 1 : i + 1); play() } });
         $('#slider').onmouseenter = () => clearInterval(tm); $('#slider').onmouseleave = play
     }
     const regT = S.terms.find(t => t.open && st(t)[1] != 'end') || curT; const btns = `<a class="btn" href="register.html">التسجيل في الدورة الحالية</a><a class="btn wa" href="${wa('السلام عليكم، أريد الاستفسار عن دورات جامع النور')}" target="_blank" rel="noopener">تواصل عبر واتساب</a>`;
     set('#slCta', btns); set('#ctaB', btns + `<a class="btn ghost" href="courses.html">تصفّح الدورات</a>`);
+    // ===== العداد التنازلي للدورة القادمة =====
+    if ($('#cdown')) {
+        const nxt = S.terms.filter(t => st(t)[1] == 'soon').sort((a, b) => +new Date(a.start) - +new Date(b.start))[0];
+        if (nxt) {
+            $('#cdSec').hidden = false;
+            const tgt = +new Date(nxt.start);
+            const render = () => {
+                let df = Math.max(0, tgt - Date.now()) / 1000;
+                const d = Math.floor(df / 86400); df %= 86400, h = Math.floor(df / 3600), m = Math.floor(df % 3600 / 60), s = Math.floor(df % 60);
+                set('#cdown', `<h3>انطلاق ${nxt.title}</h3><p>${nxt.range} – سارع بالتسجيل قبل اكتمال المقاعد</p><div class="cd-cells"><div class="cd-cell"><b>${String(d).padStart(2, '0')}</b><span>يوم</span></div><div class="cd-cell"><b>${String(h).padStart(2, '0')}</b><span>ساعة</span></div><div class="cd-cell"><b>${String(m).padStart(2, '0')}</b><span>دقيقة</span></div><div class="cd-cell"><b>${String(s).padStart(2, '0')}</b><span>ثانية</span></div></div><p style="margin:1.4rem 0 0"><a class="btn" href="register.html">احجز مقعد ابنك الآن</a></p>`);
+            };
+            render(); setInterval(render, 1000);
+        }
+    }
     // ===== المحتوى =====
     const stat = s => `<div class="stat rv"><i>${s.icon || ''}</i>${num(s.n, s.plus)}<span>${s.label}</span></div>`; set('#stats', S.stats.map(stat).join(''));
     set('#aboutText', S.about.text); if (S.about.mission) { set('#mission', `<span>رسالتنا</span><p>${S.about.mission.text}</p>`); set('#pillars', S.about.mission.pillars.map(x => card(x.icon, x.title, x.text)).join('')) } set('#why', (S.about.why || []).map(w => `<li class="rv">${w}</li>`).join(''));
-    set('#services', S.about.services.map(x => card(x.icon, x.title, x.text)).join(''));
+    set('#services', (S.about.services || []).map(x => card(x.icon, x.title, x.text)).join(''));
     set('#history', S.about.history ? `<h3>نبذة تاريخية</h3><p class="big">${S.about.history}</p>` : '');
     set('#staffText', S.staff.text); set('#roles', S.staff.roles.map(x => card(x.icon, x.title, x.text)).join(''));
     set('#people', S.staff.people.map(p => `<div class="card rv">${p.photo ? `<img src="${p.photo}" alt="">` : ''}<h4>${p.name}</h4><p>${p.role || ''}<br>${p.degree || ''}</p></div>`).join(''));
@@ -76,7 +183,36 @@ const ICO = { pin: '<svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 
             addEventListener('keydown', e => { if ($('#lb').hidden) return; e.key == 'Escape' ? $('#lbx').click() : e.key == 'ArrowLeft' ? op(ix + 1) : e.key == 'ArrowRight' && op(ix - 1) })
         }
     }
-    // ===== حركة =====
+    // ===== روزنامة الفعاليات =====
+    if ($('#evBoard')) {
+        const EV = (S.events && S.events.length) ? S.events : FALLBACK.events;
+        const MF = new Intl.DateTimeFormat('ar-SY', { month: 'long', year: 'numeric' });
+        const pad = n => String(n).padStart(2, '0');
+        let cm = new Date(); cm.setDate(1);
+        const render = () => {
+            const y = cm.getFullYear(), m = cm.getMonth();
+            const first = new Date(y, m, 1).getDay(), dim = new Date(y, m + 1, 0).getDate();
+            const t = new Date(), key = d => `${y}-${pad(m + 1)}-${pad(d)}`;
+            let cells = '';
+            for (let i = 0; i < first; i++) cells += '<span class="cal-d off"></span>';
+            for (let d = 1; d <= dim; d++) {
+                const has = EV.some(e => e.date === key(d));
+                const isT = d == t.getDate() && m == t.getMonth() && y == t.getFullYear();
+                cells += `<span class="cal-d ${has ? 'ev' : ''} ${isT ? 'today' : ''}">${d}</span>`;
+            }
+            const ups = EV.filter(e => +new Date(e.date) >= +new Date(key(1))).sort((a, b) => +new Date(a.date) - +new Date(b.date)).slice(0, 6);
+            set('#evBoard', `<div class="cal-wrap"><div class="cal rv"><div class="cal-h"><button id="calP" aria-label="الشهر السابق">›</button><b>${MF.format(cm)}</b><button id="calN" aria-label="الشهر التالي">‹</button></div><div class="cal-g"><span class="dn">أحد</span><span class="dn">اثنين</span><span class="dn">ثلاثاء</span><span class="dn">أربعاء</span><span class="dn">خميس</span><span class="dn">جمعة</span><span class="dn">سبت</span>${cells}</div></div><div class="ev-list">${ups.length ? ups.map(e => { const d = new Date(e.date); return `<div class="ev-card"><div class="ev-date"><b>${d.getDate()}</b><span>${d.toLocaleDateString('ar-SY', { month: 'long' })}</span></div><div><h4>${e.title}</h4><p>${e.desc || ''}</p><time>${e.time || ''}</time></div></div>` }).join('') : '<p class="empty">لا فعاليات مجدولة هذا الشهر.</p>'}</div></div>`);
+            $('#calP').onclick = () => { cm.setMonth(cm.getMonth() - 1); render() };
+            $('#calN').onclick = () => { cm.setMonth(cm.getMonth() + 1); render() };
+        };
+        render();
+    }
+    // ===== لوحة شرف الحفّاظ =====
+    if ($('#honorGrid')) {
+        const H = (S.honor && S.honor.length) ? S.honor : FALLBACK.honor;
+        set('#honorGrid', `<div class="honor-grid">${H.map(h => `<div class="h-card rv"><span class="h-medal">🏅</span>${h.photo ? `<img class="h-photo" src="${h.photo}" alt="${h.name}" loading="lazy">` : `<span class="h-avatar">${h.name.trim()[0]}</span>`}<h4>${h.name}</h4><span class="h-amt">${h.amount}</span><small>${h.date || ''}</small>${h.note ? `<div class="h-seal">✔ ${h.note}</div>` : ''}</div>`).join('')}</div>`);
+    }
+    // ===== حركة الظهور + العدادات =====
     const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; e.target.classList.add('in'); const b = e.target.querySelector('[data-n]'); if (b && !b.done) { b.done = 1; const n = +b.dataset.n; let c = 0; const t = setInterval(() => { c += Math.ceil(n / 40); if (c >= n) { c = n; clearInterval(t) } b.textContent = c + (c == n ? b.dataset.p : '') }, 30) } io.unobserve(e.target) }), { threshold: .15 });
     $$('.rv').forEach(e => io.observe(e));
     if (location.hash && $(location.hash)) setTimeout(() => $(location.hash).scrollIntoView(), 50);
