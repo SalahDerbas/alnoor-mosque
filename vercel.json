@@ -1,5 +1,12 @@
 {
-  "buildCommand": "node scripts/gallery.mjs",
+  "buildCommand": "node scripts/check-content.mjs && node scripts/gallery.mjs",
   "outputDirectory": ".",
-  "cleanUrls": true
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/events",
+      "destination": "/",
+      "permanent": false
+    }
+  ]
 }

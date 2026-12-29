@@ -3,65 +3,72 @@
 
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>عن الجامع – جامع النور كفربطنا</title>
     <meta name="description" content="جامع النور في كفربطنا: حلقات تحفيظ القرآن ودورات علمية صيفية وشتوية مجانية.">
-    <meta name="theme-color" content="#0b3d91">
-    <link rel="icon" href="assets/logo.png">
-    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;800&display=swap"
-        rel="stylesheet">
+    <meta name="theme-color" content="#061539">
+    <meta property="og:title" content="عن الجامع – جامع النور كفربطنا">
+    <meta property="og:description" content="جامع النور في كفربطنا: حلقات تحفيظ القرآن ودورات علمية صيفية وشتوية مجانية.">
+    <meta property="og:image" content="https://alnoor-mosque.vercel.app/assets/og.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/icon.png">
+    <link rel="preload" href="assets/fonts/readex.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/ruqaa-bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="css/style.css">
+    <script>(d => { let t; try { t = localStorage.getItem('jn-theme') } catch { } d.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); d.classList.add('js') })(document.documentElement)</script>
+    <script type="module" src="js/app.js"></script>
 </head>
 
 <body data-page="about">
     <header id="hdr"></header>
-    <section class="ph">
-        <h1>عن الجامع</h1>
-        <p>بيت القرآن والعلم وتربية الأجيال</p>
-    </section>
-    <section class="wrap">
-        <div class="abt">
-            <div>
-                <h2 class="l">من نحن</h2>
-                <p id="aboutText" class="lead2"></p>
-                <div id="history"></div>
-            </div><img class="abt-img rv" src="assets/slides/s4.png" alt="حلقة في جامع النور">
+    <main>
+    <section class="hero in-page" data-photo="assets/photos/halaqat.webp">
+        <div class="lamp"><img src="assets/logo.svg" alt=""></div>
+        <div class="hero-t">
+            <h1>عن الجامع</h1>
+            <p>بيت القرآن والعلم وتربية الأجيال</p>
         </div>
     </section>
-    <section class="wrap alt">
-        <div id="mission" class="mission rv"></div>
-        <div id="pillars" class="grid"></div>
+    <section class="wrap split">
+        <div>
+            <h2>من نحن</h2>
+            <p id="aboutText"></p>
+            <p id="history"></p>
+        </div>
+        <img class="lit" src="assets/photos/halaqa.webp" alt="طلاب في حلقة داخل جامع النور">
+    </section>
+    <section class="night">
+        <div class="wrap">
+            <h2>رسالتنا</h2>
+            <p id="mission" class="big"></p>
+            <dl id="pillars" class="defs"></dl>
+        </div>
     </section>
     <section class="wrap">
         <h2>ماذا نقدّم</h2>
-        <div id="services" class="grid"></div>
+        <dl id="services" class="defs"></dl>
     </section>
-    <section class="wrap pt0">
-        <div class="stboard" id="stats"></div>
-    </section>
-    <section class="wrap alt">
-        <h2>لماذا جامع النور؟</h2>
-        <div class="whyw"><img class="abt-img rv" src="assets/photos/p2.png" alt="حلقات الحفظ">
-            <ul id="why" class="why"></ul>
+    <section class="wrap split flip">
+        <div>
+            <h2>لماذا جامع النور؟</h2>
+            <ul id="why" class="nq"></ul>
         </div>
+        <img class="lit" src="assets/photos/kitab.webp" alt="طالب يقرأ في كتاب داخل الجامع" loading="lazy">
     </section>
     <section class="wrap">
         <h2>الكادر</h2>
-        <p id="staffText" class="big"></p>
-        <div id="roles" class="grid"></div>
-        <div id="people" class="grid people"></div>
+        <p id="staffText"></p>
+        <dl id="roles" class="defs"></dl>
+        <ul id="people" class="people"></ul>
     </section>
-    <section class="cta2">
-        <div class="cta2-in">
-            <div>
-                <h2>سجّل الآن في الدورة</h2>
-                <p>عبّي بيانات الطالب في نموذج واحد، وتصلنا مباشرة عبر واتساب.</p>
-            </div>
-            <div class="cta2-b" id="ctaB"></div>
-        </div>
+    <section class="wrap end">
+        <h2>خلّي ابنك واحد منهم</h2>
+        <p>التسجيل بنموذج واحد، ويصلنا مباشرة على واتساب.</p>
+        <p class="row"><a class="btn lamp-b" href="register.html">سجّل بالدورة الحالية</a><a class="btn line" href="contact.html">راسل المشرفين</a></p>
     </section>
+    </main>
     <footer id="ftr"></footer>
-    <script src="js/app.js"></script>
 </body>
 
 </html>

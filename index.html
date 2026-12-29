@@ -4,139 +4,79 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>الرئيسية – جامع النور كفربطنا</title>
-    <meta name="description"
-        content="جامع النور في كفربطنا: صرح قرآني وتعليمي لحلقات تحفيظ القرآن الكريم ودورات العلم الشرعي للأبناء والشباب.">
-    <meta name="theme-color" content="#0b3d91">
-    <link rel="icon" href="assets/logo.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap"
-        rel="stylesheet">
+    <title>جامع النور كفربطنا</title>
+    <meta name="description" content="جامع النور في كفربطنا: صرح قرآني وتعليمي لحلقات تحفيظ القرآن الكريم ودورات العلم الشرعي للأبناء والشباب.">
+    <meta name="theme-color" content="#061539">
+    <meta property="og:title" content="جامع النور كفربطنا">
+    <meta property="og:description" content="جامع النور في كفربطنا: صرح قرآني وتعليمي لحلقات تحفيظ القرآن الكريم ودورات العلم الشرعي للأبناء والشباب.">
+    <meta property="og:image" content="https://alnoor-mosque.vercel.app/assets/og.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/icon.png">
+    <link rel="preload" href="assets/fonts/readex.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/ruqaa-bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="css/style.css">
-
+    <script>(d => { let t; try { t = localStorage.getItem('jn-theme') } catch { } d.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); d.classList.add('js') })(document.documentElement)</script>
+    <script type="module" src="js/app.js"></script>
 </head>
 
 <body data-page="index">
-    <!-- الهيدر العلوي -->
     <header id="hdr"></header>
+    <main>
+    <section class="hero">
+        <div class="lamp"><img src="assets/logo.svg" alt=""></div>
+        <div class="hero-t">
+            <h1>جامع النور في كفربطنا</h1>
+            <p>منارة علم وقرآن، وبيت لتربية الأجيال</p>
+            <p class="row"><a class="btn lamp-b" href="register.html">سجّل بالدورة الحالية</a><a class="btn line" href="contact.html">راسل المشرفين</a></p>
+            <div id="verse"></div>
+        </div>
+    </section>
+    <ul id="news" class="news" aria-label="أخبار الجامع" hidden></ul>
 
-    <!-- شريط الإعلانات المتحرك -->
-    <div id="tickBar" hidden><span class="tick-lab">📢 أخبار الجامع</span>
-        <div id="tick"></div>
-    </div>
-
-    <!-- سلايدر الآيات والوافة -->
-    <section id="slider" aria-label="آيات وأحاديث عن النور"></section>
-
-    <!-- أزرار التسجيل السريعة تحت السلايدر -->
-    <div class="sl-cta" id="slCta"></div>
-
-    <!-- العداد التنازلي لانطلاق الدورة القادمة -->
-    <section id="cdSec" class="wrap" hidden>
-        <div class="cdown rv" id="cdown"></div>
+    <section class="wrap paths">
+        <div class="path reg" id="pReg"></div>
+        <div class="path msg">
+            <h2>راسل المشرفين</h2>
+            <p>اختر موضوعك، عبّي المعلومات، والرسالة بتجهز على واتساب.</p>
+            <ul id="pTopics" class="plist"></ul>
+        </div>
     </section>
 
-    <!-- لوحة مواقيت الصلاة الحية والتاريخ الهجري -->
+    <section class="wrap pray" aria-label="مواقيت الصلاة">
+        <div class="pray-h">
+            <h2>مواقيت الصلاة</h2>
+            <p><span id="hj"></span><span id="gr"></span></p>
+            <p class="nx">باقي على <b id="nxN"></b> <time id="nxT"></time></p>
+        </div>
+        <div id="sky" class="sky"></div>
+        <ol id="times" class="times"></ol>
+    </section>
+
+    <section class="night">
+        <div class="wrap">
+            <h2>كل نقطة نور هنا واحد من أبناء الجامع</h2>
+            <p id="period"></p>
+            <div id="nuqat"></div>
+            <p class="row"><a class="btn line" href="honor.html">لوحة الشرف</a><a class="btn line" href="achievements.html">الإنجازات</a></p>
+        </div>
+    </section>
+
+    <section class="wrap doors">
+        <h2>من داخل الجامع</h2>
+        <div>
+            <a href="courses.html"><img class="lit" src="assets/photos/dars.webp" alt="" loading="lazy"><b>الدورات والمواعيد</b></a>
+            <a href="about.html"><img class="lit" src="assets/photos/halaqat.webp" alt="" loading="lazy"><b>عن الجامع</b></a>
+            <a href="gallery.html"><img class="lit" src="assets/photos/takreem.webp" alt="" loading="lazy"><b>معرض الصور</b></a>
+        </div>
+    </section>
+
     <section class="wrap">
-        <div class="board rv">
-            <div class="bd-top">
-                <div class="dt"><small>التاريخ الهجري</small><b id="hj"></b></div>
-                <div class="clock"><b id="clk">--:--:--</b><span id="nxt"></span></div>
-                <div class="dt"><small>التاريخ الميلادي</small><b id="gr"></b></div>
-            </div>
-            <div id="times" class="bd-times"></div>
-        </div>
+        <h2>تابعنا وتواصل معنا</h2>
+        <ul id="channels" class="channels"></ul>
     </section>
-
-    <!-- إنجازات الجامع بالأرقام -->
-    <section class="wrap pt0">
-        <div class="th rv">
-            <h2>إنجازاتنا القرآنية والتعليمية</h2>
-            <p id="statsP">ثمار الجهود المباركة في خدمة كتاب الله</p>
-        </div>
-        <div class="stboard" id="stats"></div>
-    </section>
-
-    <!-- أقسام تصفح الموقع -->
-    <section class="wrap alt">
-        <div class="th rv">
-            <h2>دليل الجامع والأنشطة</h2>
-            <p>تصفّح الأقسام الرئيسية للتعرف على برامجنا وفعالياتنا</p>
-        </div>
-        <div class="ex-grid">
-            <a class="ex rv" href="courses.html">
-                <i>📖</i>
-                <div>
-                    <h4>الدورات والمواعيد</h4>
-                    <p>حلقات التحفيظ، الحلقات النموذجية، والدورة الشرعية (صيفية وشتوية).</p>
-                </div>
-                <em>←</em>
-            </a>
-            <a class="ex rv" href="register.html">
-                <i>✍️</i>
-                <div>
-                    <h4>سجّل في دورة</h4>
-                    <p>أدخل بيانات الطالب بكل سهولة وأكمل التسجيل عبر واتساب بدقيقة واحدة.</p>
-                </div>
-                <em>←</em>
-            </a>
-            <a class="ex rv" href="achievements.html">
-                <i>🏆</i>
-                <div>
-                    <h4>لوحة الشرف والإنجازات</h4>
-                    <p>أسماء الطلاب الحفّاظ والمتميزين الذين أتمّوا حفظ أجزاء من كتاب الله.</p>
-                </div>
-                <em>←</em>
-            </a>
-            <a class="ex rv" href="events.html">
-                <i>📅</i>
-                <div>
-                    <h4>الفعاليات والروزنامة</h4>
-                    <p>اختبارات التسميع، الأيام العلمية، حفلات التكريم، والرحلات.</p>
-                </div>
-                <em>←</em>
-            </a>
-            <a class="ex rv" href="honor.html">
-                <i>🏅</i>
-                <div>
-                    <h4>لوحة شرف الحفّاظ</h4>
-                    <p>تكريم الطلاب المتقنين لكتاب الله من خاتمين وحفّاظ.</p>
-                </div>
-                <em>←</em>
-            </a>
-            <a class="ex rv" href="gallery.html">
-                <i>🖼️</i>
-                <div>
-                    <h4>معرض الصور والأنشطة</h4>
-                    <p>توثيق مرئي لفعاليات الجامع، التكريمات، والأنشطة الطلابية.</p>
-                </div>
-                <em>←</em>
-            </a>
-        </div>
-    </section>
-
-    <!-- قسم دعوة للتسجيل -->
-    <section class="cta2">
-        <div class="cta2-in">
-            <div class="rv">
-                <h2>اجعل ابنك من أهل القرآن</h2>
-                <p>سجّله الآن في الدورة الحالية، وكن شريكاً في مسيرته المباركة نحو حفظ كتاب الله عز وجل.</p>
-                <ul class="steps">
-                    <li><b>1</b> املأ بيانات الطالب في صفحة التسجيل</li>
-                    <li><b>2</b> يُرسل الطلب مباشرة عبر واتساب</li>
-                    <li><b>3</b> يتم التواصل مع ولي الأمر لتثبيت المقعد</li>
-                </ul>
-            </div>
-            <div class="cta2-b rv" id="ctaB"></div>
-        </div>
-    </section>
-
-    <!-- الفوتر -->
+    </main>
     <footer id="ftr"></footer>
-
-    <script src="js/app.js"></script>
 </body>
 
 </html>

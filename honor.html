@@ -5,39 +5,39 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>لوحة الشرف – جامع النور كفربطنا</title>
-    <meta name="description"
-        content="لوحة شرف حفّاظ القرآن الكريم في جامع النور كفربطنا: تكريم الطلاب المتقنين لكتاب الله.">
-    <meta name="theme-color" content="#0b3d91">
-    <link rel="icon" href="assets/logo.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap"
-        rel="stylesheet">
+    <meta name="description" content="لوحة شرف حفّاظ القرآن الكريم في جامع النور كفربطنا: تكريم الطلاب المتقنين لكتاب الله.">
+    <meta name="theme-color" content="#061539">
+    <meta property="og:title" content="لوحة الشرف – جامع النور كفربطنا">
+    <meta property="og:description" content="لوحة شرف حفّاظ القرآن الكريم في جامع النور كفربطنا: تكريم الطلاب المتقنين لكتاب الله.">
+    <meta property="og:image" content="https://alnoor-mosque.vercel.app/assets/og.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/icon.png">
+    <link rel="preload" href="assets/fonts/readex.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/ruqaa-bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="css/style.css">
-
+    <script>(d => { let t; try { t = localStorage.getItem('jn-theme') } catch { } d.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); d.classList.add('js') })(document.documentElement)</script>
+    <script type="module" src="js/app.js"></script>
 </head>
 
 <body data-page="honor">
     <header id="hdr"></header>
-    <div id="tickBar" hidden><span class="tick-lab">📢 أخبار الجامع</span>
-        <div id="tick"></div>
-    </div>
-
-    <section class="ph">
-        <h1>لوحة شرف الحفّاظ</h1>
-        <p>همّةٌ تعانق السماء... تكريماً لأهل كتاب الله وسنّة نبيّه ﷺ</p>
+    <main>
+    <section class="hero in-page" data-photo="assets/photos/takreem.webp">
+        <div class="lamp"><img src="assets/logo.svg" alt=""></div>
+        <div class="hero-t">
+            <h1>لوحة شرف الحفّاظ</h1>
+            <p>تكريماً لأهل كتاب الله</p>
+        </div>
     </section>
-
     <section class="wrap">
-        <blockquote class="rv"> اختبار الأوقاف المرحلي تاريخ 31-10-2026</blockquote>
-        <div id="honorGrid" style="margin-top:2.5rem"></div>
-        <p class="note rv">أسأل الله أن يجعل القرآن ربيع قلوبهم ونور صدورهم وجلاء أحزانهم وذهاب همومهم.</p>
-        <blockquote class="rv">«خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ» – رواه البخاري</blockquote>
+        <h2 id="honorTitle"></h2>
+        <ol id="honor" class="honor"></ol>
+        <p class="dua">نسأل الله أن يجعل القرآن ربيع قلوبهم ونور صدورهم وجلاء أحزانهم وذهاب همومهم.</p>
+        <blockquote class="hadith">«خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ» <cite>رواه البخاري</cite></blockquote>
     </section>
-
+    </main>
     <footer id="ftr"></footer>
-    <script src="js/app.js"></script>
 </body>
 
 </html>
