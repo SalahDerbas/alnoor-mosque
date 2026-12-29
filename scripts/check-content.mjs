@@ -14,11 +14,14 @@ const isDate = d => /^\d{4}-\d{2}-\d{2}$/.test(d) && !isNaN(Date.parse(d)) && ne
 
 const site = read('site.json');
 if (site) {
-    for (const k of ['whatsapp', 'phone', 'address']) if (!text(site[k])) errors.push(`site.json: الحقل ${k} ناقص`);
+    for (const k of ['whatsapp', 'phone', 'address', 'mapUrl']) if (!text(site[k])) errors.push(`site.json: الحقل ${k} ناقص`);
     list('site.json (terms)', site.terms ?? null, t => !text(t.title) ? 'بدون title' : !isDate(t.start) || !isDate(t.end) ? 'تاريخ start أو end غير صحيح' : !existsSync(t.img ?? '') ? `الصورة غير موجودة: ${t.img}` : '');
+    if (!/^\d{10,15}$/.test(site.whatsapp)) errors.push('site.json: الحقل whatsapp لازم يكون أرقام فقط مع رمز الدولة، مثال: 963944354157');
+    const F = ['student', 'age', 'grade', 'hifz', 'parent', 'date', 'subject', 'msg', 'note'];
+    list('site.json (topics)', site.topics ?? null, t => !text(t.id) || !text(t.title) ? 'بدون id أو title' : !Array.isArray(t.fields) || t.fields.some(f => !F.includes(f)) ? `فيه حقل غير معروف، المسموح: ${F.join(', ')}` : t.fields.includes('msg') && !text(t.msgLabel) ? 'بدون msgLabel' : '');
+    list('site.json (slides)', site.slides ?? null, s => !text(s.text) || !text(s.ref) ? 'بدون text أو ref' : !existsSync(s.img ?? '') ? `الصورة غير موجودة: ${s.img}` : '');
 }
 list('news.json', read('news.json'), n => text(n) ? '' : 'لازم يكون نصاً');
-list('events.json', read('events.json'), e => !text(e.title) ? 'بدون title' : !isDate(e.date) ? `تاريخه غير صحيح (${e.date})، الصيغة: 2027-01-15` : '');
 const honor = read('honor.json');
 if (honor) list('honor.json (students)', honor.students ?? null, h => !text(h.name) ? 'بدون name' : !text(h.amount) ? 'بدون amount' : h.photo && !existsSync(h.photo) ? `الصورة غير موجودة: ${h.photo}` : '');
 

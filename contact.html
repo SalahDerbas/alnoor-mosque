@@ -3,43 +3,53 @@
 
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>تواصل معنا – جامع النور كفربطنا</title>
     <meta name="description" content="جامع النور في كفربطنا: حلقات تحفيظ القرآن ودورات علمية صيفية وشتوية مجانية.">
-    <meta name="theme-color" content="#0b3d91">
-    <link rel="icon" href="assets/logo.png">
-    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;800&display=swap"
-        rel="stylesheet">
+    <meta name="theme-color" content="#061539">
+    <meta property="og:title" content="تواصل معنا – جامع النور كفربطنا">
+    <meta property="og:description" content="جامع النور في كفربطنا: حلقات تحفيظ القرآن ودورات علمية صيفية وشتوية مجانية.">
+    <meta property="og:image" content="https://alnoor-mosque.vercel.app/assets/og.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/icon.png">
+    <link rel="preload" href="assets/fonts/readex.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/ruqaa-bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="css/style.css">
+    <script>(d => { let t; try { t = localStorage.getItem('jn-theme') } catch { } d.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); d.classList.add('js') })(document.documentElement)</script>
+    <script type="module" src="js/app.js"></script>
 </head>
 
 <body data-page="contact">
     <header id="hdr"></header>
-    <section class="ph">
-        <h1>تواصل معنا</h1>
-        <p>يسعدنا تواصلكم واستفساراتكم</p>
-    </section>
-    <section class="wrap">
-        <div id="contactBox" class="cc-grid"></div>
-    </section>
-    <section class="wrap alt">
-        <h2>موقعنا</h2>
-        <p class="big">ريف دمشق – كفربطنا، على يمين ساحة البلدية</p>
-        <div class="mapbox rv"><iframe id="map" title="موقع جامع النور على الخريطة" loading="lazy"
-                allowfullscreen></iframe></div>
-        <div id="mapBtns" class="chips"></div>
-    </section>
-    <section class="cta2">
-        <div class="cta2-in">
-            <div>
-                <h2>سجّل الآن في الدورة</h2>
-                <p>عبّي بيانات الطالب في نموذج واحد، وتصلنا مباشرة عبر واتساب.</p>
-            </div>
-            <div class="cta2-b" id="ctaB"></div>
+    <main>
+    <section class="hero in-page" data-photo="assets/photos/hafl.webp">
+        <div class="lamp"><img src="assets/logo.svg" alt=""></div>
+        <div class="hero-t">
+            <h1>تواصل معنا</h1>
+            <p>اختر موضوعك، ونحن نجهّز لك الرسالة</p>
         </div>
     </section>
+    <section class="wrap" id="talk">
+        <h2>عن شو بدك تتواصل؟</h2>
+        <div id="topics" class="tps"></div>
+        <div class="compose">
+            <form class="c-form" novalidate hidden></form>
+            <div class="c-chat" hidden aria-label="نص الرسالة"></div>
+        </div>
+    </section>
+    <section class="wrap">
+        <h2>طرق ثانية للتواصل</h2>
+        <ul id="channels" class="channels"></ul>
+    </section>
+    <section class="wrap">
+        <h2>موقع الجامع</h2>
+        <p id="addr"></p>
+        <iframe id="map" class="map" title="موقع جامع النور على الخريطة" loading="lazy" allowfullscreen></iframe>
+        <p id="mapBtns" class="row"></p>
+    </section>
+    </main>
     <footer id="ftr"></footer>
-    <script src="js/app.js"></script>
 </body>
 
 </html>

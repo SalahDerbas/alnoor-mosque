@@ -1,12 +1,46 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>التسجيل – جامع النور كفربطنا</title><meta name="description" content="جامع النور في كفربطنا: حلقات تحفيظ القرآن ودورات علمية صيفية وشتوية مجانية.">
-<meta name="theme-color" content="#0b3d91"><link rel="icon" href="assets/logo.png">
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css"></head><body data-page="register"><header id="hdr"></header><section class="ph"><h1>التسجيل في الدورة</h1><p>عبّي بيانات الطالب وتصلنا مباشرة عبر واتساب</p></section><section class="wrap"><div class="regw"><form id="reg" class="form"><p id="rinfo" class="big full"></p>
-<label class="full">الاسم الثلاثي للطالب<input name="n" required autocomplete="name" placeholder="الاسم واسم الأب والكنية"></label>
-<label>العمر<input name="a" type="number" min="3" max="60" required></label><label>الصف الدراسي<select name="g" id="rg"></select></label>
-<label class="full">رقم تواصل الأب أو الأم<input name="p" type="tel" required pattern="[0-9+\s\-]{7,}" dir="ltr" placeholder="09xxxxxxxx"></label>
-<label class="full">كم يحفظ الطالب من القرآن الكريم؟<select name="h" id="rh"></select></label>
-<label class="full">ملاحظات (اختياري)<textarea name="m" rows="2"></textarea></label>
-<button class="btn wa full" type="submit">إرسال الطلب عبر واتساب</button><p class="note full">الدورة مخصّصة للذكور.</p></form>
-<aside class="aside"><img src="assets/photos/p1.png" alt="" loading="lazy"><div><h4>مع كتاب الله</h4><p>نستقبل الطلاب من الصفوف الابتدائية حتى الجامعة، ويوضع كل طالب في الحلقة المناسبة لمستواه وعمره.</p><ul><li>الاسم الثلاثي للطالب وعمره</li><li>صفّه الدراسي ومحفوظه من القرآن</li><li>رقم تواصل الأب أو الأم</li></ul></div></aside></div></section><footer id="ftr"></footer><script src="js/app.js"></script></body></html>
+<!doctype html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>التسجيل – جامع النور كفربطنا</title>
+    <meta name="description" content="جامع النور في كفربطنا: حلقات تحفيظ القرآن ودورات علمية صيفية وشتوية مجانية.">
+    <meta name="theme-color" content="#061539">
+    <meta property="og:title" content="التسجيل – جامع النور كفربطنا">
+    <meta property="og:description" content="جامع النور في كفربطنا: حلقات تحفيظ القرآن ودورات علمية صيفية وشتوية مجانية.">
+    <meta property="og:image" content="https://alnoor-mosque.vercel.app/assets/og.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/icon.png">
+    <link rel="preload" href="assets/fonts/readex.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/ruqaa-bold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/style.css">
+    <script>(d => { let t; try { t = localStorage.getItem('jn-theme') } catch { } d.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); d.classList.add('js') })(document.documentElement)</script>
+    <script type="module" src="js/app.js"></script>
+</head>
+
+<body data-page="register">
+    <header id="hdr"></header>
+    <main>
+    <section class="hero in-page" data-photo="assets/photos/kitab.webp">
+        <div class="lamp"><img src="assets/logo.svg" alt=""></div>
+        <div class="hero-t">
+            <h1>التسجيل بالدورة</h1>
+            <p>عبّي بيانات الطالب، والطلب بيوصلنا على واتساب</p>
+        </div>
+    </section>
+    <section class="wrap">
+        <h2 id="rTitle"></h2>
+        <p id="rRange"></p>
+        <ul id="info" class="nq"></ul>
+        <div class="compose">
+            <form class="c-form" novalidate hidden></form>
+            <div class="c-chat" hidden aria-label="نص الرسالة"></div>
+        </div>
+    </section>
+    </main>
+    <footer id="ftr"></footer>
+</body>
+
+</html>
