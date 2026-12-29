@@ -4,10 +4,9 @@ const num = (n, p) => `<b data-n="${n}" data-p="${p ? '+' : ''}">0</b>`, soon = 
 const ICO = { pin: '<svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>', phone: '<svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11 11 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.6 3.6a1 1 0 0 1-.25 1z"/></svg>', wa: '<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.4z"/></svg>', fb: '<svg viewBox="0 0 24 24"><path d="M13.5 22v-8h2.7l.5-3.3h-3.2V8.6c0-1 .4-1.7 1.8-1.7h1.5V4c-.3 0-1.3-.1-2.4-.1-2.5 0-4.2 1.5-4.2 4.3v2.5H7.3V14H10v8z"/></svg>' };
 /* ===== محتوى احتياطي: يُستخدم فقط إذا تعذّر تحميل content/site.json ===== */
 const FALLBACK = {
-    whatsapp: '963900000000', phone: '+963 900 000 000', facebook: 'https://facebook.com', mapUrl: 'https://maps.google.com',
+    whatsapp: '963946554975', phone: '+963 946 554 975', facebook: 'https://facebook.com', mapUrl: 'https://maps.google.com',
     address: 'كفربطنا – الغوطة الشرقية', tagline: 'صرح قرآني وتعليمي لخدمة كتاب الله وسنّة نبيّه ﷺ',
     location: { lat: 33.5167, lng: 36.3667 }, prayer: { lat: 33.5167, lng: 36.3667, method: 3 },
-    announcements: ['انطلقت الدورة الحالية – التسجيل مفتوح عبر الموقع أو واتساب', 'حلقات التحفيظ النموذجية يومي الأحد والأربعاء', 'تقبل الله طاعتكم وبلّغنا رمضان'],
     slides: [
         { img: 'assets/slide1.jpg', text: '﴿ اللَّهُ نُورُ السَّمَاوَاتِ وَالْأَرْضِ ﴾', ref: 'سورة النور – الآية 35' },
         { img: 'assets/slide2.jpg', text: '﴿ وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا ﴾', ref: 'سورة المزمل – الآية 4' },
@@ -31,60 +30,14 @@ const FALLBACK = {
     grades: ['الأول', 'الثاني', 'الثالث', 'الرابع', 'الخامس', 'السادس', 'السابع', 'الثامن', 'التاسع', 'البريفيه', 'البكالوريا'],
     hifz: ['جزء عمّ', 'الأجزاء الثلاثة الأخيرة', 'خمسة أجزاء', 'عشرة أجزاء', 'خمسة عشر جزءاً', 'عشرون جزءاً', 'ختمة كاملة'],
     info: [], staff: { text: '', roles: [], people: [] },
-    achievements: { period: '', items: [], note: '' },
-    events: [
-        { date: '2026-11-06', title: 'اختبار التسميع الشهري', time: '4:00 عصراً', desc: 'تقييم مستوى الحفظ والمراجعة لجميع الحلقات' },
-        { date: '2026-11-13', title: 'اليوم العلمي', time: 'بعد صلاة العصر', desc: 'محاضرة موجزة ومسابقة ثقافية بجوائز قيّمة' },
-        { date: '2026-11-20', title: 'حفل تكريم الحفّاظ', time: '5:00 مساءً', desc: 'تكريم الطلاب المتقنين بحضور أولياء الأمور' },
-        { date: '2026-11-27', title: 'رحلة علمية ترفيهية', time: '9:00 صباحاً', desc: 'للطلاب المتميزين في الحفظ والحضور' }
-    ],
-    honor: [
-        { name: 'محمد زاهر غبيس', amount: 'الجزء 1', date: 'الاختبار الأوقاف المرحلي – 31-10-2026', note: 'ممتاز – 98/100' },
-        { name: 'تيم عروة نجيب', amount: 'الجزء 30', date: 'الاختبار الأوقاف المرحلي – 31-10-2026', note: 'ممتاز – 97/100' },
-        { name: 'براء عادل درويش', amount: 'الجزء 29', date: 'الاختبار الأوقاف المرحلي – 31-10-2026', note: 'ممتاز – 96/100' },
-        { name: 'زكريا زياد مصطفى', amount: 'الجزء 30', date: 'الاختبار الأوقاف المرحلي – 31-10-2026', note: 'ممتاز – 96/100' },
-        { name: 'ماجد طلحت الحريري', amount: 'الأجزاء 1–2، 29–30', date: 'الاختبار الأوقاف المرحلي – 31-10-2026', note: 'ممتاز – 96/100' },
-        { name: 'محمد عبدالله عطايا', amount: 'الجزء 29', date: 'الاختبار الأوقاف المرحلي – 31-10-2026', note: 'ممتاز – 96/100' },
-        { name: 'محمد عدنان محمد عرفان شعبان', amount: 'الجزء 1', date: 'الاختبار الأوقاف المرحلي – 31-10-2026', note: 'ممتاز – 96/100' },
-        { name: 'محمد احمد العبد الاحمد', amount: 'الأجزاء 29–30', date: 'الاختبار الأوقاف المرحلي – 31-10-2026', note: 'ممتاز – 95/100' },
-        { name: 'يوسف عبد الله عنتر', amount: 'الجزء 30', date: 'الاختبار الأوقاف المرحلي – 31-10-2026', note: 'جيد جداً – 94/100' },
-        { name: 'عبد الخالق زياد النمر', amount: 'الجزء 30', date: 'الاختبار الأوقاف المرحلي – 31-10-2026', note: 'جيد جداً – 93/100' },
-        { name: 'عبد الهادي محمد عسل', amount: 'الجزء 30', date: 'الاختبار الأوقاف المرحلي – 31-10-2026', note: 'جيد جداً – 93/100' },
-        { name: 'محمد عبد الله عنتر', amount: 'الأجزاء 1، 30', date: 'الاختبار الأوقاف المرحلي – 31-10-2026', note: 'جيد جداً – 92/100' },
-        { name: 'ناصر سامر سويد', amount: 'الجزء 30', date: 'الاختبار الأوقاف المرحلي – 31-10-2026', note: 'جيد جداً – 92/100' },
-        { name: 'يزن طاهر الطحان', amount: 'الجزء 30', date: 'الاختبار الأوقاف المرحلي – 31-10-2026', note: 'جيد جداً – 92/100' },
-        { name: 'إبراهيم علاء الدين محروس', amount: 'الجزء 30', date: 'الاختبار الأوقاف المرحلي – 31-10-2026', note: 'جيد جداً – 91/100' },
-        { name: 'براء محمود زينو', amount: 'الجزء 30', date: 'الاختبار الأوقاف المرحلي – 31-10-2026', note: 'جيد جداً – 91/100' },
-        { name: 'ريان زاهر السمان', amount: 'الجزء 30', date: 'الاختبار الأوقاف المرحلي – 31-10-2026', note: 'جيد جداً – 91/100' },
-        { name: 'عبد المؤمن محمد حمادة', amount: 'الجزء 1', date: 'الاختبار الأوقاف المرحلي – 31-10-2026', note: 'جيد جداً – 91/100' },
-        { name: 'أحمد وسيم حبيب', amount: 'الجزء 30', date: 'الاختبار الأوقاف المرحلي – 31-10-2026', note: 'جيد جداً – 90/100' },
-        { name: 'محمد عمار خربوطلي', amount: 'الجزء 30', date: 'الاختبار الأوقاف المرحلي – 31-10-2026', note: 'جيد – 89/100' },
-        { name: 'يامن أحمد زينو', amount: 'الأجزاء 1–3', date: 'الاختبار الأوقاف المرحلي – 31-10-2026', note: 'جيد – 89/100' },
-        { name: 'حسن حسن حسن', amount: 'الجزء 30', date: 'الاختبار الأوقاف المرحلي – 31-10-2026', note: 'جيد – 88/100' },
-        { name: 'عبد السلام نور الدين خربطلي', amount: 'الجزء 30', date: 'الاختبار الأوقاف المرحلي – 31-10-2026', note: 'جيد – 88/100' },
-        { name: 'علاء أيمن محمد علي', amount: 'الجزء 1', date: 'الاختبار الأوقاف المرحلي – 31-10-2026', note: 'جيد – 88/100' },
-        { name: 'محمد تامر المدني', amount: 'الجزء 30', date: 'الاختبار الأوقاف المرحلي – 31-10-2026', note: 'جيد – 88/100' },
-        { name: 'علي أنس عبيد', amount: 'الجزء 30', date: 'الاختبار الأوقاف المرحلي – 31-10-2026', note: 'جيد – 87/100' },
-        { name: 'عمر فاروق الطحان', amount: 'الجزء 1', date: 'الاختبار الأوقاف المرحلي – 31-10-2026', note: 'جيد – 87/100' },
-        { name: 'يحيى عصام القاضي', amount: 'الجزء 30', date: 'الاختبار الأوقاف المرحلي – 31-10-2026', note: 'جيد – 87/100' },
-        { name: 'يزن عبد الرحمن شعبان', amount: 'الجزء 30', date: 'الاختبار الأوقاف المرحلي – 31-10-2026', note: 'جيد – 87/100' },
-        { name: 'مرهف محمد انس قصار', amount: 'الجزء 30', date: 'الاختبار الأوقاف المرحلي – 31-10-2026', note: 'جيد – 86/100' },
-        { name: 'نور الدين بسام الحافظ', amount: 'الجزء 30', date: 'الاختبار الأوقاف المرحلي – 31-10-2026', note: 'جيد – 86/100' },
-        { name: 'يحيى سليمان محمد علي', amount: 'الأجزاء 29–30', date: 'الاختبار الأوقاف المرحلي – 31-10-2026', note: 'جيد – 86/100' },
-        { name: 'خالد معن خربوطلي', amount: 'الجزء 30', date: 'الاختبار الأوقاف المرحلي – 31-10-2026', note: 'جيد – 85/100' },
-        { name: 'مصعب فايز اللبان', amount: 'الجزء 30', date: 'الاختبار الأوقاف المرحلي – 31-10-2026', note: 'جيد – 85/100' },
-        { name: 'يحيى مجد قلعجي', amount: 'الجزء 30', date: 'الاختبار الأوقاف المرحلي – 31-10-2026', note: 'جيد – 85/100' },
-        { name: 'أحمد زياد النمر', amount: 'الجزء 30', date: 'الاختبار الأوقاف المرحلي – 31-10-2026', note: 'جيد – 84/100' },
-        { name: 'زيد حسان الخطيب', amount: 'الجزء 1', date: 'الاختبار الأوقاف المرحلي – 31-10-2026', note: 'جيد – 82/100' },
-        { name: 'عمر علاء محروس', amount: 'الجزء 30', date: 'الاختبار الأوقاف المرحلي – 31-10-2026', note: 'جيد – 82/100' },
-        { name: 'خالد سليمان معتوق', amount: 'الجزء 30', date: 'الاختبار الأوقاف المرحلي – 31-10-2026', note: 'جيد – 81/100' }
-    ]
+    achievements: { period: '', items: [], note: '' }
 };
 (async () => {
     let S;
     try { S = await (await fetch('content/site.json')).json(); }
     catch { S = FALLBACK; }
-    let G = []; try { G = await (await fetch('content/gallery.json')).json() } catch { }
+    const load = async (f, d) => { try { return await (await fetch(`content/${f}.json`)).json() } catch { return d } };
+    const [G, NEWS] = await Promise.all([load('gallery', []), load('news', [])]);
     const wa = t => `https://wa.me/${S.whatsapp}${t ? '?text=' + encodeURIComponent(t) : ''}`, tel = S.phone.replace(/\s/g, '');
     const st = t => { const n = Date.now(); return n < +new Date(t.start) ? ['قادمة', 'soon'] : n > +new Date(t.end) + 864e5 ? ['منتهية', 'end'] : ['جارية الآن', 'on'] };
     const curT = S.terms.find(t => st(t)[1] == 'on') || S.terms[S.terms.length - 1];
@@ -103,8 +56,8 @@ const FALLBACK = {
     document.addEventListener('click', e => { if (!e.target.closest('.dd')) $$('.dd.open').forEach(d => d.classList.remove('open')) });
     $$('.dd-m a').forEach(a => a.onclick = () => $('#menu').classList.remove('open'));
     // ===== شريط الإعلانات =====
-    if ($('#tick') && S.announcements && S.announcements.length) {
-        const it = S.announcements.map(a => `<span><i>✦</i>${a}</span>`).join('');
+    if ($('#tick') && NEWS.length) {
+        const it = NEWS.map(a => `<span><i>✦</i>${a}</span>`).join('');
         set('#tick', `<div class="trun">${it}${it}</div>`); $('#tickBar').hidden = false;
     }
     // ===== الفوتر =====
@@ -153,7 +106,7 @@ const FALLBACK = {
     const DN = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'], td = DN[new Date().getDay()];
     const week = t => { const on = st(t)[1] == 'on'; return `<div class="legend"><span class="lg sci">اليوم العلمي</span><span class="lg quran">تسميع القرآن</span><span class="lg ijaza">إقراء الإجازات</span></div><div class="week">${t.week.map(d => `<div class="day rv ${on && d.day == td ? 'today' : ''}"><h5>${d.day}${on && d.day == td ? '<em>اليوم</em>' : ''}</h5>${d.events.length ? d.events.map(e => `<div class="ev ${e.type}"><b>${e.title}</b>${e.who ? `<span>${e.who}</span>` : ''}${e.time ? `<time>${e.time}</time>` : ''}</div>`).join('') : '<p class="rest">لا برنامج</p>'}</div>`).join('')}</div>` };
     const daily = t => `<p class="big">${t.daily.note}</p><div class="daily">${t.daily.slots.map(x => `<div class="slot rv"><i>${x.icon}</i><b>${x.name}</b><span>${x.time}</span></div>`).join('')}</div>`;
-    set('#termSections', S.terms.map((t, k) => { const [s, c] = st(t); return `<section class="wrap term ${c} ${k % 2 ? 'alt' : ''}" id="${t.id}"><div class="tbanner rv" style="--img:url(${t.img})"><span class="badge ${c}">${s}</span><h2>${t.title}</h2><p>${t.range}</p></div><p class="big">${t.intro}</p><h3>محاور الدورة</h3><div class="tgrid">${t.topics.map(x => `<div class="top rv"><i>${x.icon}</i><b>${x.t}</b></div>`).join('')}</div><h3>المواعيد</h3>${t.week ? week(t) : daily(t)}${t.open && c != 'end' ? `<p style="text-align:center;margin-top:2rem"><a class="btn wa" href="register.html">التسجيل في ${t.title}</a></p>` : `<p class="note">انتهت الدورة، نسأل الله أن يتقبّل.</p>`}</section>` }).join(''));
+    set('#termSections', S.terms.map((t, k) => { const [s, c] = st(t); return `<section class="wrap term ${c} ${k % 2 ? 'alt' : ''}" id="${t.id}"><div class="tbanner rv" style="--img:url('${new URL(t.img, document.baseURI).href}')"><span class="badge ${c}">${s}</span><h2>${t.title}</h2><p>${t.range}</p></div><p class="big">${t.intro}</p><h3>محاور الدورة</h3><div class="tgrid">${t.topics.map(x => `<div class="top rv"><i>${x.icon}</i><b>${x.t}</b></div>`).join('')}</div><h3>المواعيد</h3>${t.week ? week(t) : daily(t)}${t.open && c != 'end' ? `<p style="text-align:center;margin-top:2rem"><a class="btn wa" href="register.html">التسجيل في ${t.title}</a></p>` : `<p class="note">انتهت الدورة، نسأل الله أن يتقبّل.</p>`}</section>` }).join(''));
     set('#period', S.achievements.period); set('#statsP', S.achievements.period); set('#ach', S.achievements.items.map(stat).join('')); set('#achNote', S.achievements.note);
     set('#termAch', S.terms.map((t, k) => `<section class="wrap ${k % 2 ? '' : 'alt'}" id="${t.id}">${head(t)}<p class="big">${t.summary}</p>${t.items.length ? `<div class="grid ach">${t.items.map(a => `<div class="card rv">${num(a.n, a.plus)}${a.label}</div>`).join('')}</div>` : ''}<p style="text-align:center"><a class="btn" href="gallery.html">شاهد صور الدورة</a></p></section>`).join(''));
     const cc = (ic, t, v, h, x) => `<a class="cc rv" href="${h}" ${x ? 'target="_blank" rel="noopener"' : ''}><i>${ICO[ic]}</i><div><small>${t}</small><b>${v}</b></div></a>`;
@@ -185,7 +138,7 @@ const FALLBACK = {
     }
     // ===== روزنامة الفعاليات =====
     if ($('#evBoard')) {
-        const EV = (S.events && S.events.length) ? S.events : FALLBACK.events;
+        const EV = await load('events', []);
         const MF = new Intl.DateTimeFormat('ar-SY', { month: 'long', year: 'numeric' });
         const pad = n => String(n).padStart(2, '0');
         let cm = new Date(); cm.setDate(1);
@@ -209,8 +162,9 @@ const FALLBACK = {
     }
     // ===== لوحة شرف الحفّاظ =====
     if ($('#honorGrid')) {
-        const H = (S.honor && S.honor.length) ? S.honor : FALLBACK.honor;
-        set('#honorGrid', `<div class="honor-grid">${H.map(h => `<div class="h-card rv"><span class="h-medal">🏅</span>${h.photo ? `<img class="h-photo" src="${h.photo}" alt="${h.name}" loading="lazy">` : `<span class="h-avatar">${h.name.trim()[0]}</span>`}<h4>${h.name}</h4><span class="h-amt">${h.amount}</span><small>${h.date || ''}</small>${h.note ? `<div class="h-seal">✔ ${h.note}</div>` : ''}</div>`).join('')}</div>`);
+        const { title = '', exam = '', students: H = [] } = await load('honor', {});
+        set('#honorTitle', title);
+        set('#honorGrid', `<div class="honor-grid">${H.map(h => `<div class="h-card rv"><span class="h-medal">🏅</span>${h.photo ? `<img class="h-photo" src="${h.photo}" alt="${h.name}" loading="lazy">` : `<span class="h-avatar">${h.name.trim()[0]}</span>`}<h4>${h.name}</h4><span class="h-amt">${h.amount}</span><small>${h.date || exam}</small>${h.note ? `<div class="h-seal">✔ ${h.note}</div>` : ''}</div>`).join('')}</div>`);
     }
     // ===== حركة الظهور + العدادات =====
     const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; e.target.classList.add('in'); const b = e.target.querySelector('[data-n]'); if (b && !b.done) { b.done = 1; const n = +b.dataset.n; let c = 0; const t = setInterval(() => { c += Math.ceil(n / 40); if (c >= n) { c = n; clearInterval(t) } b.textContent = c + (c == n ? b.dataset.p : '') }, 30) } io.unobserve(e.target) }), { threshold: .15 });

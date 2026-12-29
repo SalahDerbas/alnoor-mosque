@@ -1,5 +1,5 @@
 {
-  "buildCommand": "node scripts/gallery.mjs",
+  "buildCommand": "node scripts/check-content.mjs && node scripts/gallery.mjs",
   "outputDirectory": ".",
   "cleanUrls": true
 }
